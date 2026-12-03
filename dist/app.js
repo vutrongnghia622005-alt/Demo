@@ -117,7 +117,7 @@ async function start(){
       const csv=Object.keys(values).join(',')+'\n'+Object.values(values).map(escape).join(',')+'\n';
       const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`${selected}_${method}_metrics.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Đã xuất metrics của cấu hình hiện tại.');
     });
-    $('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);setStatus('Đã sao chép link cấu hình.');}catch{setStatus('Sao chép địa chỉ trên thanh trình duyệt để chia sẻ cấu hình.');}});
+    $('share').addEventListener('click',async()=>{updateHash();try{await navigator.clipboard.writeText(location.href);setStatus('Đã sao chép link cấu hình.');}catch{setStatus('Sao chép địa chỉ trên thanh trình duyệt để chia sẻ cấu hình.');}});
     for(const which of ['original','enhanced'])$('zoom-'+which).addEventListener('click',()=>{if($('zoom-'+which).getAttribute('aria-busy')==='true')return;$('zoom-image').src=$(which+'-image').src;$('zoom-title').textContent=which==='original'?'Ảnh gốc':METHODS[method].name;$('zoom-dialog').showModal();});
     $('close-zoom').addEventListener('click',()=>$('zoom-dialog').close());
     window.addEventListener('resize',()=>{if(current)histogram(currentImage().histogram,current.histogram);});
