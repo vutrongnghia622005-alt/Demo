@@ -1,11 +1,12 @@
 :root {
-    --ink: #182b35;
-    --muted: #647580;
-    --line: #dce4e8;
-    --teal: #087b77;
-    --teal-light: #e9f5f2;
-    --paper: #f4f7f8;
-    --navy: #11242d;
+    --ink: #183035;
+    --muted: #587078;
+    --line: #d6e3e2;
+    --teal: #006e68;
+    --teal-light: #e4f3ef;
+    --hero: #e2f0ea;
+    --paper: #f2f6f4;
+    --navy: #112b30;
     --white: #fff;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--ink);
@@ -19,6 +20,21 @@
 
 body {
     margin: 0
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 20;
+    top: -80px;
+    left: 16px;
+    padding: 12px 16px;
+    background: var(--navy);
+    color: white;
+    border-radius: 8px
+}
+
+.skip-link:focus {
+    top: 12px
 }
 
 button,
@@ -57,14 +73,14 @@ summary:focus-visible {
 }
 
 .topbar {
-    height: 80px;
+    height: 76px;
     padding: 0 4%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     border-bottom: 1px solid var(--line);
-    background: white
+    background: #fbfdfc
 }
 
 .brand {
@@ -78,7 +94,7 @@ summary:focus-visible {
 }
 
 .brand b {
-    font-weight: 450
+    font-weight: 650
 }
 
 .brand-icon {
@@ -117,11 +133,35 @@ main {
 }
 
 .intro {
-    padding: 44px 0 34px;
+    padding: 46px 52px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 20px
+    gap: 32px;
+    margin: 32px 0 28px;
+    border-radius: 20px;
+    background: var(--hero);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden
+}
+
+.intro::after {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    right: -165px;
+    top: -210px;
+    border: 1px solid #5daba054;
+    border-radius: 50%;
+    box-shadow: 0 0 0 65px #5daba00b, 0 0 0 130px #5daba008;
+    pointer-events: none
+}
+
+.intro > * {
+    position: relative;
+    z-index: 1
 }
 
 .eyebrow {
@@ -132,12 +172,17 @@ main {
     margin: 0 0 15px
 }
 
+.intro .eyebrow {
+    color: var(--teal)
+}
+
 h1 {
-    font-size: clamp(28px, 2.8vw, 42px);
-    line-height: 1.22;
-    letter-spacing: -1.3px;
-    font-weight: 600;
-    margin: 0 0 15px
+    font-size: clamp(38px, 4.3vw, 62px);
+    line-height: 1.08;
+    letter-spacing: -2.2px;
+    font-weight: 630;
+    margin: 0 0 20px;
+    max-width: 19ch
 }
 
 .mobile-break {
@@ -148,28 +193,58 @@ h1 {
     color: var(--muted);
     line-height: 1.65;
     margin: 0;
-    max-width: 720px
+    max-width: 60ch
+}
+
+.intro-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    background: var(--teal);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .15s, transform .15s
+}
+
+.intro-link:hover {
+    background: #095a56;
+    transform: translateY(-2px)
+}
+
+.intro-link:active {
+    transform: translateY(0)
 }
 
 .study-tag {
     font-size: 13px;
-    color: var(--muted);
+    color: var(--teal);
     white-space: nowrap;
-    margin-bottom: 5px
+    margin-bottom: 4px;
+    padding: 10px 14px;
+    border: 1px solid #78aba270;
+    border-radius: 999px;
+    background: #ffffff78
 }
 
 .lab-layout {
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    scroll-margin-top: 22px
 }
 
 .controls {
     background: white;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 24px;
+    border-radius: 16px;
+    padding: 26px;
     position: sticky;
     top: 18px
 }
@@ -192,7 +267,8 @@ label {
 select {
     appearance: none;
     width: 100%;
-    padding: 12px 34px 12px 12px;
+    min-height: 44px;
+    padding: 12px 34px 12px 14px;
     border: 1px solid #cbd7dc;
     border-radius: 8px;
     color: var(--ink);
@@ -286,6 +362,7 @@ input[type=range] {
 
 .button {
     border-radius: 8px;
+    min-height: 44px;
     padding: 11px 15px;
     font-size: 14px;
     line-height: 1.4;
@@ -373,7 +450,7 @@ input[type=range] {
 .supplementary {
     background: white;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden
 }
 
@@ -382,11 +459,11 @@ input[type=range] {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 20px 24px
+    padding: 23px 26px
 }
 
 h2 {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 650;
     letter-spacing: -.35px;
     margin: 0
@@ -434,7 +511,7 @@ figcaption {
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 400px;
+    height: 420px;
     padding: 0 12px 10px;
     background: var(--navy);
     border: 0;
@@ -466,7 +543,7 @@ figcaption {
     border-radius: 5px;
     padding: 5px 9px;
     font-size: 11px;
-    opacity: 0;
+    opacity: 1;
     transition: opacity .15s
 }
 
@@ -484,7 +561,7 @@ figcaption {
 }
 
 .results {
-    margin: 23px 0
+    margin: 32px 0
 }
 
 .results .panel-heading {
@@ -494,14 +571,14 @@ figcaption {
 .metric-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px
+    gap: 14px
 }
 
 .metric-card {
     background: white;
     border: 1px solid var(--line);
-    border-radius: 11px;
-    padding: 18px 15px
+    border-radius: 12px;
+    padding: 20px 18px
 }
 
 .metric-card .label {
@@ -511,7 +588,7 @@ figcaption {
 }
 
 .metric-card .value {
-    font-size: 27px;
+    font-size: clamp(24px, 2.4vw, 34px);
     font-weight: 600;
     letter-spacing: -.8px;
     line-height: 1.4;
@@ -525,12 +602,17 @@ figcaption {
 }
 
 .metric-card.emphasis {
-    background: var(--teal-light);
-    border-color: #c4e5dc
+    background: var(--navy);
+    border-color: var(--navy)
+}
+
+.metric-card.emphasis .label,
+.metric-card.emphasis .context {
+    color: #c6dcda
 }
 
 .metric-card.emphasis .value {
-    color: var(--teal)
+    color: #a4e7da
 }
 
 .chart-subtitle {
@@ -778,7 +860,7 @@ dialog p {
 
     .study-tag {
         display: inline-block;
-        margin-top: 15px
+        margin-top: 24px
     }
 }
 
@@ -793,11 +875,19 @@ dialog p {
     }
 
     .intro {
-        padding: 30px 0 24px
+        padding: 30px 26px;
+        margin: 20px 0 24px;
+        border-radius: 16px
+    }
+
+    .intro::after {
+        right: -290px;
+        top: -230px
     }
 
     h1 {
-        font-size: 30px
+        font-size: clamp(32px, 8vw, 44px);
+        letter-spacing: -1.4px
     }
 
     .lede {
@@ -809,7 +899,8 @@ dialog p {
     }
 
     .lab-layout {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        gap: 20px
     }
 
     .controls {
@@ -831,7 +922,11 @@ dialog p {
     }
 
     .image-stage {
-        height: 280px
+        height: 340px
+    }
+
+    .image-pair {
+        grid-template-columns: 1fr
     }
 
     .panel-heading {
@@ -897,7 +992,23 @@ dialog p {
 
 @media(max-width:420px) {
     .image-stage {
-        height: 230px
+        height: 300px
+    }
+
+    .intro {
+        padding: 28px 22px
+    }
+
+    .metric-grid {
+        gap: 10px
+    }
+
+    .metric-card {
+        padding: 16px 13px
+    }
+
+    .metric-card .value {
+        font-size: 24px
     }
 
     .image-pair figcaption {
