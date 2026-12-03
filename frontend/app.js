@@ -102,7 +102,7 @@ function restoreHash(){
 }
 async function start(){
   try{
-    const response=await fetch('assets/results.json');if(!response.ok)throw new Error('Không đọc được dữ liệu.');DATA=await response.json();
+    const response=await fetch('/api/results');if(!response.ok)throw new Error('Không đọc được dữ liệu.');DATA=await response.json();
     restoreHash();
     DATA.images.forEach(item=>{const option=document.createElement('option');option.value=item.id;option.textContent=`${item.id} · ${item.label}`;$('image-select').append(option);});
     $('image-select').value=selected;$('method-select').value=method;

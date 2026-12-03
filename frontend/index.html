@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Khám phá năm phương pháp tăng cường ảnh X-quang ngực với kết quả tính ở độ phân giải gốc.">
+    <title>CXR Explorer · Medical Image Processing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">◧</span> CXR
+            <b>Explorer</b></a><span class="course">MEDICAL IMAGE PROCESSING <span class="sep">/</span> TOPIC
+            01</span><a href="#about" class="quiet-link">Về thực nghiệm</a></header>
+    <main>
+        <section class="intro">
+            <div>
+                <p class="eyebrow">CHEST X-RAY ENHANCEMENT</p>
+                <h1>Cùng một ảnh.<br class="mobile-break"> Nhiều cách nhìn rõ hơn.</h1>
+                <p class="lede">Khám phá tác động của tương phản, độ sáng và độ sắc nét trên ảnh X-quang ngực.</p>
+            </div><span class="study-tag">4 ảnh minh họa · 5 phương pháp</span>
+        </section>
+        <div id="loading" role="status" class="loading">Đang tải dữ liệu thực nghiệm…</div>
+        <div id="app" hidden>
+            <div class="lab-layout">
+                <aside class="controls" aria-label="Điều khiển thực nghiệm">
+                    <section>
+                        <div class="section-label">ẢNH ĐẦU VÀO</div><label for="image-select">Chọn ảnh minh
+                            họa</label><select id="image-select"></select>
+                        <div class="image-meta"><span id="class-label" class="chip"></span><span
+                                id="shape-label"></span></div>
+                        <p class="small-note">Normal / TB là nhãn có sẵn của dataset.</p>
+                    </section>
+                    <section class="control-section">
+                        <div class="section-label">PHƯƠNG PHÁP</div><label for="method-select">Phương pháp tăng
+                            cường</label><select id="method-select">
+                            <option value="contrast_stretch">Contrast stretching</option>
+                            <option value="hist_eq">Histogram equalization</option>
+                            <option value="clahe" selected>CLAHE</option>
+                            <option value="gamma">Gamma correction</option>
+                            <option value="unsharp">Unsharp masking</option>
+                        </select>
+                        <p id="method-description" class="method-description"></p>
+                        <div id="parameters"></div><button id="reset" class="button secondary">Khôi phục tham số thực
+                            nghiệm</button>
+                        <div id="preset-label" class="preset-label"></div>
+                    </section>
+                    <section class="control-section"><label class="toggle"><input id="show-roi"
+                                type="checkbox"><span>Hiện đường bao ROI phổi</span></label>
+                        <p class="small-note">Chỉ đo metrics trong ROI. Phương pháp được áp dụng trên toàn ảnh.</p>
+                    </section>
+                    <div class="model-note"><span class="mini-heading">CÁCH DEMO HOẠT ĐỘNG</span>
+                        <p>Các mức tham số được tính trước bằng code Python của dự án trên ảnh gốc. Đổi lựa chọn để xem
+                            ngay kết quả tương ứng.</p>
+                    </div>
+                </aside>
+                <div class="workspace">
+                    <section class="comparison" aria-labelledby="comparison-title">
+                        <div class="panel-heading">
+                            <h2 id="comparison-title">So sánh trực quan</h2><span class="display-note">Cùng thang xám
+                                [0, 1]</span>
+                        </div>
+                        <div class="image-pair">
+                            <figure>
+                                <figcaption><span>Ảnh gốc</span><span class="image-type">ORIGINAL</span></figcaption>
+                                <button class="image-stage" id="zoom-original" aria-label="Phóng to ảnh gốc"><img
+                                        id="original-image" alt="Ảnh X-quang ngực gốc"><img id="original-mask"
+                                        class="roi-overlay" alt="" hidden><span class="zoom-label">Phóng
+                                        to</span></button>
+                            </figure>
+                            <figure>
+                                <figcaption><span id="enhanced-title">CLAHE</span><span
+                                        class="image-type accent">ENHANCED</span></figcaption><button
+                                    class="image-stage" id="zoom-enhanced" aria-label="Phóng to ảnh đã xử lý"><img
+                                        id="enhanced-image" alt="Ảnh X-quang ngực sau tăng cường"><img
+                                        id="enhanced-mask" class="roi-overlay" alt="" hidden><span
+                                        class="zoom-label">Phóng to</span></button>
+                            </figure>
+                        </div>
+                        <p class="image-footnote">Ảnh xem trước thu nhỏ về cạnh dài 1024 px. Metrics tính trên ảnh gốc,
+                            không phải ảnh hiển thị.</p>
+                    </section>
+                    <section class="results" aria-labelledby="metrics-title">
+                        <div class="panel-heading">
+                            <h2 id="metrics-title">Các chỉ số chính</h2><span class="display-note">Trong vùng
+                                phổi</span>
+                        </div>
+                        <div class="metric-grid" id="metric-cards" aria-live="polite"></div>
+                    </section>
+                    <section class="hist-panel" aria-labelledby="hist-title">
+                        <div class="panel-heading">
+                            <div>
+                                <h2 id="hist-title">Phân bố cường độ trong phổi</h2>
+                                <p class="chart-subtitle">Histogram chuẩn hóa · 256 bins · toàn bộ ROI</p>
+                            </div>
+                            <div class="legend"><span><i class="dot original-dot"></i>Gốc</span><span><i
+                                        class="dot enhanced-dot"></i>Đã xử lý</span></div>
+                        </div><svg id="histogram" viewBox="0 0 760 220" role="img"
+                            aria-label="Histogram cường độ ảnh gốc và ảnh xử lý"></svg>
+                    </section>
+                    <details class="supplementary">
+                        <summary>Chỉ số bổ trợ & cách đọc kết quả</summary>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Metric</th>
+                                        <th>Ảnh gốc</th>
+                                        <th>Đã xử lý</th>
+                                        <th>Ý nghĩa</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplementary-rows"></tbody>
+                            </table>
+                        </div>
+                        <p class="small-note">Noise amplification là proxy: kết cấu và biên cũng đóng góp. EPI gần 1
+                            không chứng minh mọi cấu trúc giải phẫu được bảo toàn. AMBE chỉ biểu thị độ lớn thay đổi độ
+                            sáng.</p>
+                    </details>
+                    <div class="actions"><button id="download" class="button primary">Tải metrics CSV</button><button
+                            id="share" class="button secondary">Sao chép cấu hình</button><span id="action-status"
+                            role="status"></span></div>
+                </div>
+            </div>
+        </div>
+        <section class="about" id="about">
+            <div>
+                <p class="eyebrow">ĐỌC KẾT QUẢ ĐÚNG NGỮ CẢNH</p>
+                <h2>Demo tương tác.<br>Thực nghiệm có giới hạn.</h2>
+            </div>
+            <div class="about-content">
+                <p>Demo dùng 4 ảnh minh họa từ Montgomery County CXR Set, gồm 2 Normal và 2 TB. Báo cáo chính đánh giá
+                    24 ảnh. Các ảnh demo được chọn có chủ đích và không đại diện thống kê cho dataset.</p>
+                <div class="about-grid">
+                    <div>
+                        <h3>Giữ đúng phép đo</h3>
+                        <p>Code enhancement và metrics lấy từ dự án. Không thay đổi cửa sổ hiển thị giữa ảnh gốc và kết
+                            quả. Tham số ngoài cấu hình báo cáo được đánh dấu là thử nghiệm tương tác.</p>
+                    </div>
+                    <div>
+                        <h3>Lượng tử hóa đầu ra</h3>
+                        <p>HE/CLAHE dùng 256 mức cường độ, các phương pháp khác giữ floating-point trước khi đo. So sánh
+                            metrics vẫn chịu ảnh hưởng của khác biệt này.</p>
+                    </div>
+                </div>
+                <p class="source-line">Nguồn: <a
+                        href="https://data.lhncbc.nlm.nih.gov/public/Tuberculosis-Chest-X-ray-Datasets/Montgomery-County-CXR-Set/MontgomerySet/index.html"
+                        target="_blank" rel="noreferrer">Montgomery County CXR Set · NLM</a>. Jaeger et al., 2014. Dùng
+                    cho học tập về xử lý ảnh; không đưa ra chẩn đoán.</p>
+            </div>
+        </section>
+    </main>
+    <footer><span>CXR Explorer</span><span>Medical Image Processing · Final project · Topic 1</span></footer>
+    <dialog id="zoom-dialog">
+        <div class="dialog-top">
+            <h2 id="zoom-title">Xem ảnh</h2><button id="close-zoom" class="button secondary">Đóng</button>
+        </div><img id="zoom-image" alt="Ảnh xem trước phóng to">
+        <p>Ảnh xem trước · cùng thang cường độ [0, 1]</p>
+    </dialog>
+</body>
+
+</html>
