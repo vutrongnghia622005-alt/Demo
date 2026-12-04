@@ -6,52 +6,68 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description"
         content="Khám phá năm phương pháp tăng cường ảnh X-quang ngực với kết quả tính ở độ phân giải gốc.">
-    <title>CXR Explorer · Medical Image Processing</title>
+    <title>LungVision · Medical Imaging Research</title>
+    <link rel="icon" href="assets/lungvision-assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
 
 <body>
     <a class="skip-link" href="#explorer">Bỏ qua đến công cụ</a>
-    <header class="topbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">◧</span> CXR
-            <b>Explorer</b></a><span class="course">MEDICAL IMAGE PROCESSING <span class="sep">/</span> TOPIC
-            01</span><a href="#about" class="quiet-link">Về thực nghiệm</a></header>
+    <header class="topbar">
+        <a class="brand" href="./"><img src="assets/lungvision-assets/logo.svg" alt="" width="54" height="54">
+            <span><strong>Lung<span>Vision</span></strong><small>Medical Imaging Research</small></span></a>
+        <nav class="site-nav" aria-label="Điều hướng chính">
+            <a class="active" href="#explorer"><span class="icon icon-home" aria-hidden="true"></span>Thực nghiệm</a>
+            <a href="#metrics-title"><span class="icon icon-chart" aria-hidden="true"></span>Đánh giá</a>
+            <a href="#method-select"><span class="icon icon-book" aria-hidden="true"></span>Phương pháp</a>
+            <a href="#about"><span class="icon icon-file" aria-hidden="true"></span>Báo cáo</a>
+        </nav>
+        <div class="header-tools">
+            <a href="https://github.com/vutrongnghia622005-alt/Demo" target="_blank" rel="noreferrer" aria-label="Mã nguồn GitHub"><span class="icon icon-github" aria-hidden="true"></span></a>
+            <a href="#about" aria-label="Thông tin về thực nghiệm"><span class="icon icon-info" aria-hidden="true"></span></a>
+        </div>
+    </header>
     <main>
-        <section class="intro">
-            <div>
-                <p class="eyebrow">CHEST X-RAY ENHANCEMENT</p>
-                <h1>Cùng một ảnh.<br class="mobile-break"> Nhiều cách nhìn rõ hơn.</h1>
-                <p class="lede">Khám phá tác động của tương phản, độ sáng và độ sắc nét trên ảnh X-quang ngực.</p>
-                <a class="intro-link" href="#explorer">Bắt đầu khám phá <span aria-hidden="true">↗</span></a>
-            </div><span class="study-tag">4 ảnh minh họa · 5 phương pháp</span>
+        <section class="intro" aria-labelledby="page-title">
+            <div class="intro-copy">
+                <p class="eyebrow">CHEST X-RAY · IMAGE ENHANCEMENT</p>
+                <h1 id="page-title">Tăng cường chất lượng ảnh X-quang phổi</h1>
+                <p class="lede">Khám phá, so sánh và đánh giá các phương pháp tăng cường hình ảnh trên dữ liệu X-quang phổi.</p>
+                <a class="intro-link" href="#explorer">Bắt đầu khám phá <span class="icon icon-arrow-up-right" aria-hidden="true"></span></a>
+            </div>
+            <img class="hero-art" src="assets/lungvision-assets/hero-lungs-reference.png" alt="" aria-hidden="true">
+            <div class="hero-stats" aria-label="Dữ liệu thực nghiệm">
+                <div><span class="hero-stat-icon"><span class="icon icon-image" aria-hidden="true"></span></span><span><strong>04</strong><small>Ảnh minh họa</small></span></div>
+                <div><span class="hero-stat-icon"><span class="icon icon-layers" aria-hidden="true"></span></span><span><strong>05</strong><small>Phương pháp</small></span></div>
+                <div><span class="hero-stat-icon"><span class="icon icon-scan" aria-hidden="true"></span></span><span><strong>ROI</strong><small>Đánh giá vùng phổi</small></span></div>
+            </div>
         </section>
         <div id="loading" role="status" class="loading">Đang tải dữ liệu thực nghiệm…</div>
         <div id="app" hidden>
             <div class="lab-layout" id="explorer">
                 <aside class="controls" aria-label="Điều khiển thực nghiệm">
-                    <section>
-                        <div class="section-label">ẢNH ĐẦU VÀO</div><label for="image-select">Chọn ảnh minh
-                            họa</label><select id="image-select"></select>
-                        <div class="image-meta"><span id="class-label" class="chip"></span><span
-                                id="shape-label"></span></div>
-                        <p class="small-note">Normal / TB là nhãn có sẵn của dataset.</p>
+                    <div class="controls-heading"><span class="control-heading-icon"><span class="icon icon-sliders" aria-hidden="true"></span></span><span><strong>Bảng điều chỉnh</strong><small>Tùy chọn xử lý và hiển thị</small></span></div>
+                    <section class="control-group">
+                        <div class="control-title"><span class="icon icon-image" aria-hidden="true"></span><strong>Ảnh đầu vào</strong><span class="step">01</span></div>
+                        <label for="image-select">Chọn ảnh minh họa</label><select id="image-select"></select>
+                        <div class="image-meta"><img id="selected-thumb" alt="" width="68" height="68"><span><strong id="selected-id"></strong><span id="shape-label"></span><span id="class-label" class="chip"></span></span></div>
                     </section>
                     <section class="control-section">
-                        <div class="section-label">PHƯƠNG PHÁP</div><label for="method-select">Phương pháp tăng
-                            cường</label><select id="method-select">
+                        <div class="control-title"><span class="icon icon-layers" aria-hidden="true"></span><strong>Tăng cường hình ảnh</strong><span class="step">02</span></div>
+                        <label for="method-select">Phương pháp xử lý</label><select id="method-select">
                             <option value="contrast_stretch">Contrast stretching</option>
-                            <option value="hist_eq">Histogram equalization</option>
-                            <option value="clahe" selected>CLAHE</option>
+                            <option value="hist_eq" selected>Histogram equalization</option>
+                            <option value="clahe">CLAHE</option>
                             <option value="gamma">Gamma correction</option>
                             <option value="unsharp">Unsharp masking</option>
                         </select>
-                        <p id="method-description" class="method-description"></p>
-                        <div id="parameters"></div><button id="reset" class="button secondary">Khôi phục tham số thực
-                            nghiệm</button>
+                        <div class="method-info"><span class="icon icon-info" aria-hidden="true"></span><span><strong>Thông tin phương pháp</strong><p id="method-description" class="method-description"></p></span></div>
+                        <div id="parameters"></div><button id="reset" class="button secondary"><span class="icon icon-rotate" aria-hidden="true"></span>Khôi phục tham số</button>
                         <div id="preset-label" class="preset-label"></div>
                     </section>
-                    <section class="control-section"><label class="toggle"><input id="show-roi"
-                                type="checkbox"><span>Hiện đường bao ROI phổi</span></label>
+                    <section class="control-section"><div class="control-title"><span class="icon icon-scan" aria-hidden="true"></span><strong>Tùy chọn hiển thị</strong><span class="step">03</span></div><label class="toggle"><span>Hiện đường bao ROI phổi</span><input id="show-roi"
+                                type="checkbox"></label>
                         <p class="small-note">Chỉ đo metrics trong ROI. Phương pháp được áp dụng trên toàn ảnh.</p>
                     </section>
                     <div class="model-note"><span class="mini-heading">CÁCH DEMO HOẠT ĐỘNG</span>
@@ -62,7 +78,7 @@
                 <div class="workspace">
                     <section class="comparison" aria-labelledby="comparison-title">
                         <div class="panel-heading">
-                            <h2 id="comparison-title">So sánh trực quan</h2><span class="display-note">Cùng thang xám
+                            <h2 id="comparison-title"><span class="icon icon-image" aria-hidden="true"></span>So sánh trực quan</h2><span class="display-note">Cùng thang xám
                                 [0, 1]</span>
                         </div>
                         <div class="image-pair">
@@ -74,7 +90,7 @@
                                         to</span></button>
                             </figure>
                             <figure>
-                                <figcaption><span id="enhanced-title">CLAHE</span><span
+                                <figcaption><span id="enhanced-title">Histogram equalization</span><span
                                         class="image-type accent">ENHANCED</span></figcaption><button
                                     class="image-stage" id="zoom-enhanced" aria-label="Phóng to ảnh đã xử lý"><img
                                         id="enhanced-image" alt="Ảnh X-quang ngực sau tăng cường"><img
@@ -87,7 +103,7 @@
                     </section>
                     <section class="results" aria-labelledby="metrics-title">
                         <div class="panel-heading">
-                            <h2 id="metrics-title">Các chỉ số chính</h2><span class="display-note">Trong vùng
+                            <h2 id="metrics-title"><span class="icon icon-chart" aria-hidden="true"></span>Các chỉ số chính</h2><span class="display-note">Trong vùng
                                 phổi</span>
                         </div>
                         <div class="metric-grid" id="metric-cards" aria-live="polite"></div>
@@ -155,7 +171,7 @@
             </div>
         </section>
     </main>
-    <footer><span>CXR Explorer</span><span>Medical Image Processing · Final project · Topic 1</span></footer>
+    <footer><span>LungVision</span><span>Medical Image Processing · Final project · Topic 1</span></footer>
     <dialog id="zoom-dialog">
         <div class="dialog-top">
             <h2 id="zoom-title">Xem ảnh</h2><button id="close-zoom" class="button secondary">Đóng</button>
